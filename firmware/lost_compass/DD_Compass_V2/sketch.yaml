@@ -1,0 +1,22 @@
+# Build recipe for DD_Compass_V2 (an arduino-cli "profile").
+# Pins the exact board, ESP32 core and library versions this sketch is known to work with.
+#
+#   Build:   cd into this folder, then:  arduino-cli compile
+#   Upload:  arduino-cli upload -p /dev/cu.usbmodemXXXX
+#
+# The Arduino IDE ignores the profile and keeps using ~/code/arduino/libraries.
+
+profiles:
+  xiao:
+    notes: Seeed XIAO ESP32-C3, the Lost Compass prop
+    fqbn: esp32:esp32:XIAO_ESP32C3
+    platforms:
+      - platform: esp32:esp32 (4.0.0)
+        platform_index_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    libraries:
+      - ESP32Servo (3.2.1)
+      # Not in the Library Manager; taken from the shared libraries folder
+      - dir: ../../../../libraries/QMC5883P
+
+default_profile: xiao
+default_fqbn: esp32:esp32:XIAO_ESP32C3
